@@ -40,8 +40,16 @@ if (!Object.hasOwn(RUN, command ?? "")) {
   console.log("");
   process.exit(command ? 1 : 0);
 }
+/** A run takes minutes and writes files: one asked for by mistake does not start. */
+function refuseUnknownOptions() {
+  const known = ["--app", ...(COMMANDS[command].match(/--[a-z-]+/g) ?? [])];
+  const unknown = process.argv.slice(3).find((arg) => arg.startsWith("-") && !known.includes(arg));
+  if (unknown) throw new Error(`${command} has no option ${unknown}: it takes ${known.join(", ")}`);
+}
+
 async function main() {
   try {
+    refuseUnknownOptions();
     await RUN[command]();
   } catch (error) {
     // Something missing is something to go and do, not a stack trace to read.

@@ -137,3 +137,9 @@ test("deck: composed at the store's size", () => {
   const { width, height } = pngInfo(path.join(root, "marketing/renders/play/ar-SA", file));
   assert.deepEqual([width, height], [1080, 2400]);
 });
+
+test("an option it does not know starts nothing", () => {
+  const made = run("press-kit", "--help");
+  assert.equal(made.status, 1);
+  assert.match(made.said, /no option --help/);
+});
