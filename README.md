@@ -15,8 +15,8 @@ captures (the app's own script)  ->  deck      composed store pictures
 
 ## Use
 
-No dependency to install: Node 22, Google Chrome and ImageMagick. Clone it next
-to the apps, and run it from an app's folder:
+Node 22, Google Chrome and ImageMagick. Clone it next to the apps, run
+`npm install` in it once, then use it from an app's folder:
 
 ```sh
 node ../app-store-marketing/bin/app-marketing.cjs check

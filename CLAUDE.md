@@ -1,10 +1,12 @@
 # Conventions
 
 - Everything written to a file is in English. Never use em dashes or en dashes.
-- No dependency: Node's own modules, Google Chrome, ImageMagick.
+- Dependencies come from npm, and only when they earn their place: three.js
+  draws the phone. The rest is Node's own modules, Google Chrome, ImageMagick.
 - Nothing about one app goes in here. What differs between apps is a field of
   `marketing/app.json`; how an app takes its captures or draws its icon stays in
-  that app.
+  that app. What comes out of a phone is a picture of the app (`layers`), never
+  a model or a drawing kept here.
 - The preview (`serve`) and the store picture (`deck`) are the same page. Never
   add a second path to draw a shot.
 - Every Chrome runs on a profile of its own. On a shared one, the same page came

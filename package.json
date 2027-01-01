@@ -3,7 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "description": "Composes the App Store and Google Play pictures, listings and press kit of an app",
-  "bin": { "app-marketing": "bin/app-marketing.cjs" },
-  "scripts": { "test": "node --test 'test/*.test.cjs'" },
-  "engines": { "node": ">=22" }
+  "bin": {
+    "app-marketing": "bin/app-marketing.cjs"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.cjs'"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
 }

@@ -138,6 +138,40 @@ test("deck: composed at the store's size", () => {
   assert.deepEqual([width, height], [1080, 2400]);
 });
 
+test("deck: a layer is drawn above the phone, one that is missing or misspelt is named", () => {
+  const shots = JSON.parse(fs.readFileSync(path.join(root, "marketing/shots.json"), "utf8"));
+  const bare = structuredClone(shots);
+  const file = path.join(root, "marketing/renders/play/en-US/01_home.png");
+  const compose = (image) => {
+    shots.shots[0].layers = { at: [0.5, 0.5], images: [image] };
+    put("marketing/shots.json", shots);
+    return run("deck", "--deck", "play", "--locale", "en-US");
+  };
+  assert.match(compose({ image: "no.svg" }).said, /no layer at no\.svg/);
+  put("dot.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#0f0"/></svg>');
+  assert.match(compose({ image: "dot.svg", hight: 1 }).said, /a layer has no "hight"/);
+  const made = compose({ image: "dot.svg", lift: 0.2, face: 5, thickness: 0.02 });
+  assert.equal(made.status, 0, made.said);
+  // The middle of the phone: the layer, in its own colour.
+  const { stdout } = spawnSync("magick", [file, "-crop", "1x1+540+1400", "-format", "%[hex:u.p{0,0}]", "info:"], { encoding: "utf8" });
+  assert.match(stdout, /^00FF00/);
+  put("marketing/shots.json", bare);
+});
+
+test("deck: a platform can have its own placing, and a language has the last word", () => {
+  const shots = JSON.parse(fs.readFileSync(path.join(root, "marketing/shots.json"), "utf8"));
+  const own = structuredClone(shots);
+  const { id } = own.shots[0];
+  Object.assign(own.shots[0], { drop: 1, shift: 1, android: { drop: 2, shift: 2 } });
+  Object.assign(own.locales["ar-SA"].copy[id], { android: { shift: 3 } });
+  put("marketing/shots.json", own);
+  const ask = `const { shots } = require(${JSON.stringify(path.join(__dirname, "../lib/compose.cjs"))}).readSpec("play");
+    console.log(JSON.stringify(["en-US", "ar-SA"].map((l) => { const [s] = shots(l).shots; return [s.drop, s.shift]; })))`;
+  const { stdout, stderr } = spawnSync("node", ["-e", ask], { cwd: root, encoding: "utf8" });
+  put("marketing/shots.json", shots);
+  assert.equal(stdout.trim(), "[[2,2],[2,3]]", stderr);
+});
+
 test("an option it does not know starts nothing", () => {
   const made = run("press-kit", "--help");
   assert.equal(made.status, 1);

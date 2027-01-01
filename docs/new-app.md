@@ -65,6 +65,51 @@ The order of the pictures, their layout, and their words per store locale
 stores. An entry of `copy` that has no shot is a card made of words, which only
 the website shows. `app-marketing serve` shows the result while it is written.
 
+`layout` is how the phone sits: `flat`, `tilt`, `tilt-right`, `half` (cut by the
+frame), `full` (the capture alone) or `card` (no phone). `turn` replaces the
+angles of a layout by your own: `[x, y, z]`, in degrees.
+
+`scale` is the width of the phone, a share of the picture's: above 1 is a close
+up that leaves the frame. `drop` and `shift` push it down and to the right, in
+pixels. A phone that lies down (`x` around -25) and leans (`z` around 15) shows
+its volume. A language can say its own, beside its words. So can a platform, since
+the two pictures differ in size: `"android": { "drop": -380 }` in the shot.
+
+### Layers: what comes out of the phone
+
+Pictures of the app with a transparent background (svg or png: the layers of its
+icon, a card, a star), held above the glass in the perspective of the phone. The
+tool knows nothing of what they show.
+
+```json
+"layers": {
+  "at": [0.87, 0.85], "width": 0.84, "face": 5,
+  "images": [
+    { "image": "assets/icon/back.svg", "lift": 0.05 },
+    { "image": "assets/icon/front.svg", "lift": 0.2, "thickness": 0.05, "edge": "#8f7eff" },
+    { "image": "marketing/layers/star.svg", "at": [1.1, 0.7], "width": 0.1, "lift": 0.3 }
+  ]
+}
+```
+
+What is beside `images` is shared by all of them, and each can say its own. They
+are drawn in the order they are written, the lowest first. Lengths are shares of
+the screen, so the same layers serve both stores.
+
+| Field | Means | Default |
+| --- | --- | --- |
+| `at` | the middle of the picture on the screen, from its top left corner; above 1 is outside | `[0.5, 0.5]` |
+| `width` | its width, a share of the screen's | `0.5` |
+| `lift` | its height above the glass, a share of the screen's width | `0.05` |
+| `face` | how many degrees it comes back towards the eye; 0 is parallel to the glass | `0` |
+| `turn` | its own angles, `[x, y, z]` in degrees, on top of that | `[0, 0, 0]` |
+| `thickness` | its depth, a share of the screen's width | `0` |
+| `edge` | the colour of that depth; the picture, darker, when absent | |
+| `shadow` | how dark its shadow on the glass is, from 0 to 1 | `0.3` |
+
+Layers made from the same square (those of an icon) stay aligned with one `at`
+and one `width`: only `lift` tells them apart.
+
 ## 4. `marketing/listing.json` and `marketing/privacy.md`
 
 `urls` holds `support`, `marketing` and `privacy`. `locales.<locale>` holds
